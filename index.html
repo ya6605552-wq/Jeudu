@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى همسة ✨</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; text-align: center; overflow: hidden;
+        }
+
+        .container {
+            width: 90%; max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px; border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.6s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        img { width: 140px; border-radius: 20px; margin-bottom: 15px; }
+
+        button {
+            background: #e94560; color: white; border: none;
+            padding: 12px 25px; border-radius: 50px;
+            font-size: 16px; cursor: pointer; margin-top: 15px;
+            transition: 0.3s; width: 80%;
+        }
+
+        .menu-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; margin-top: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px; border-radius: 15px;
+            font-size: 14px; cursor: pointer;
+            transition: 0.3s; border: 1px solid transparent;
+        }
+
+        .menu-item:hover { background: #e94560; border-color: white; }
+
+        .video-container {
+            position: relative; padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0; overflow: hidden; border-radius: 15px; margin-top: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        .back-btn { background: #533483; margin-top: 20px; width: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndmFwZ2I1bmM1bm5oZzRscW5oZzRscW5oZzRscW5oZzRscW5oZzRsJnB0PWFjdGl2ZV9mZWVkJmN0PXM/9v4M3uP5W5C0Z2/giphy.gif">
+            <h2>منو بالباب؟ 🎁</h2>
+            <button onclick="nextScreen(2)">أنا همسة 🌸</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndmFwZ2I1bmM1bm5oZzRscW5oZzRscW5oZzRscW5oZzRscW5oZzRsJnB0PWFjdGl2ZV9mZWVkJmN0PXM/l41lH4ADRtAYnGsLe/giphy.gif">
+            <h3>هلو همسة، نورتي عالمج! ❤️</h3>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="alert('قريباً: ألبوم صور همسة')">ألبوم الصور 📸</div>
+                <div class="menu-item" onclick="alert('قريباً: لعبة الحب')">لعبة الحب 🎮</div>
+                <div class="menu-item" onclick="nextScreen(3)">تلفزيون همسة 📺</div>
+                <div class="menu-item" onclick="alert('قريباً: رسائلنا')">كلمة من القلب ✉️</div>
+            </div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h3>تلفزيون همسة 📺</h3>
+            <p>هاي الأغنية إهداء بسيط الج..</p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/T75ILmR6328?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <button class="back-btn" onclick="nextScreen(2)">رجوع للقائمة ⬅️</button>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
